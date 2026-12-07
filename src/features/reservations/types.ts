@@ -12,3 +12,9 @@ export type Charger = {
   name: string;
   location: string;
 };
+
+export type CreateReservationRequest = {
+  chargerId: number;
+  startsAt: string;
+  hours: number;
+};

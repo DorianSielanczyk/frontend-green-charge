@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { ReservationList } from "@/features/reservations";
+import { ReservationForm, ReservationList } from "@/features/reservations";
+import styles from "./reservations-page.module.css";
 
 export function ReservationsPage() {
   const { t } = useTranslation();
@@ -8,7 +9,10 @@ export function ReservationsPage() {
     <>
       <title>{`${t("pages.reservations.title")} | GreenCharge`}</title>
       <h1>{t("pages.reservations.title")}</h1>
-      <ReservationList />
+      <div className={styles.layout}>
+        <ReservationForm />
+        <ReservationList />
+      </div>
     </>
   );
 }

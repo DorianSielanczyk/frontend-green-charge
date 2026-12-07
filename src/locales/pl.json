@@ -72,6 +72,25 @@
     "cancelling": "Anulowanie…",
     "cancelLabel": "Anuluj rezerwację: {{charger}}, {{time}}",
     "limitInfo": "Możesz mieć maksymalnie {{max}} aktywne rezerwacje. Aktywne teraz: {{count}}.",
-    "limitReached": "Osiągnięto limit {{max}} aktywnych rezerwacji. Anuluj jedną, aby dodać nową."
+    "limitReached": "Osiągnięto limit {{max}} aktywnych rezerwacji. Anuluj jedną, aby dodać nową.",
+    "form": {
+      "title": "Nowa rezerwacja",
+      "charger": "Ładowarka",
+      "day": "Dzień",
+      "startTime": "Godzina rozpoczęcia",
+      "duration": "Czas ładowania",
+      "hoursOption": "{{count}} h",
+      "summary": "Twoja rezerwacja:",
+      "submit": "Zarezerwuj",
+      "submitting": "Rezerwowanie…",
+      "success": "Zarezerwowano: {{charger}}, {{time}}."
+    },
+    "errors": {
+      "overlap": "Ta ładowarka jest już zajęta w części wybranego czasu. Wybierz inną godzinę albo inną ładowarkę.",
+      "limitReached": "Masz już maksymalną liczbę aktywnych rezerwacji. Anuluj jedną, aby dodać nową.",
+      "tooFarAhead": "Rezerwację można zrobić najwyżej na 3 dni do przodu, licząc dzisiaj.",
+      "chargerNotFound": "Ta ładowarka już nie istnieje. Odśwież stronę i wybierz inną.",
+      "invalid": "Nie można utworzyć rezerwacji dla tego terminu. Wybierz godzinę w przyszłości, pełną albo wpół do."
+    }
   }
 }

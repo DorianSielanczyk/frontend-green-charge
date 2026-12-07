@@ -72,6 +72,25 @@
     "cancelling": "Cancelling…",
     "cancelLabel": "Cancel reservation: {{charger}}, {{time}}",
     "limitInfo": "You can have up to {{max}} active reservations. Active now: {{count}}.",
-    "limitReached": "You have reached the limit of {{max}} active reservations. Cancel one to add a new one."
+    "limitReached": "You have reached the limit of {{max}} active reservations. Cancel one to add a new one.",
+    "form": {
+      "title": "New reservation",
+      "charger": "Charger",
+      "day": "Day",
+      "startTime": "Start time",
+      "duration": "Charging time",
+      "hoursOption": "{{count}} h",
+      "summary": "Your reservation:",
+      "submit": "Reserve",
+      "submitting": "Reserving…",
+      "success": "Reserved: {{charger}}, {{time}}."
+    },
+    "errors": {
+      "overlap": "This charger is already taken for part of the selected time. Choose another time or another charger.",
+      "limitReached": "You already have the maximum number of active reservations. Cancel one to add a new one.",
+      "tooFarAhead": "You can book at most 3 days ahead, counting today.",
+      "chargerNotFound": "This charger no longer exists. Refresh the page and choose another one.",
+      "invalid": "This time cannot be booked. Choose a future time on the hour or half hour."
+    }
   }
 }

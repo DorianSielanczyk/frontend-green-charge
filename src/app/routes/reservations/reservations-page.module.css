@@ -1,0 +1,11 @@
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 64em) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
