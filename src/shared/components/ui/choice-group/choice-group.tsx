@@ -12,7 +12,7 @@ type ChoiceGroupProps = {
   options: ChoiceOption[];
   value: string;
   onChange: (value: string) => void;
-  size?: "compact" | "wide";
+  size?: "compact" | "medium" | "wide";
 };
 
 export function ChoiceGroup({

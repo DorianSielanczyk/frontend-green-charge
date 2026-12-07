@@ -118,6 +118,7 @@ export function ReservationForm() {
           <ChoiceGroup
             legend={t("reservations.form.day")}
             name="day"
+            size="medium"
             value={selectedDay?.key ?? ""}
             onChange={setDayKey}
             options={days.map((day) => ({
@@ -196,6 +197,8 @@ export function ReservationForm() {
 
           <Button
             type="submit"
+            variant="primary"
+            size="large"
             disabled={create.isPending || isLimitReached || !startsAt}
           >
             {create.isPending
