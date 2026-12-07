@@ -24,5 +24,9 @@
   "notFound": {
     "title": "Nie znaleziono strony",
     "backHome": "Wróć do strony głównej"
+  },
+  "common": {
+    "loading": "Ładowanie…",
+    "loadError": "Nie udało się pobrać danych. Spróbuj ponownie później."
   }
 }

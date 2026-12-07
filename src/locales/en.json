@@ -24,5 +24,9 @@
   "notFound": {
     "title": "Page not found",
     "backHome": "Back to home page"
+  },
+  "common": {
+    "loading": "Loading…",
+    "loadError": "Could not load data. Please try again later."
   }
 }
