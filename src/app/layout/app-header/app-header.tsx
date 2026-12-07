@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { LanguageSwitcher } from "@/shared/components/language-switcher/language-switcher";
-import { ThemeToggle } from "@/shared/components/theme-toggle/theme-toggle";
+import { LanguageSwitcher } from "@/shared/components/ui/language-switcher/language-switcher";
+import { ThemeToggle } from "@/shared/components/ui/theme-toggle/theme-toggle";
 import styles from "./app-header.module.css";
 
 export function AppHeader() {

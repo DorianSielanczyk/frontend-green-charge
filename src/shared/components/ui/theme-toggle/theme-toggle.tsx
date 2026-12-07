@@ -5,7 +5,7 @@ import {
   getInitialTheme,
   saveTheme,
   type Theme,
-} from "../../lib/theme";
+} from "../../../lib/theme";
 import { Button } from "../button/button";
 
 export function ThemeToggle() {
