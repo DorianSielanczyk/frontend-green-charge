@@ -46,5 +46,23 @@
     "coal": "Węgiel",
     "imports": "Import",
     "other": "Inne"
+  },
+  "chargingWindow": {
+    "durationLabel": "Jak długo chcesz ładować auto?",
+    "hoursOption": "{{count}} h",
+    "submit": "Znajdź najlepsze okno",
+    "searching": "Szukam najlepszego okna…",
+    "resultTitle": "Najlepsze okno ładowania",
+    "start": "Początek",
+    "end": "Koniec",
+    "cleanShare": "Udział czystej energii",
+    "noWindow": "W dostępnej prognozie nie ma okna o tej długości. Wybierz krótszy czas ładowania."
+  },
+  "errors": {
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "network": "Brak połączenia z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+    "upstream": "Serwis z danymi o energii jest chwilowo niedostępny. Spróbuj za chwilę.",
+    "rateLimited": "Za dużo zapytań. Odczekaj chwilę i spróbuj ponownie.",
+    "server": "Wystąpił błąd serwera. Spróbuj ponownie później."
   }
 }

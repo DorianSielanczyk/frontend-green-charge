@@ -1,0 +1,14 @@
+.finder {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-left: 0.25rem solid var(--color-error);
+  border-radius: 0.25rem;
+}

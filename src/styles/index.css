@@ -7,6 +7,7 @@
   --color-primary: #15803d;
   --color-on-primary: #ffffff;
   --color-focus: #15803d;
+  --color-error: #b91c1c;
 
   color-scheme: light;
 }
@@ -20,6 +21,7 @@
   --color-primary: #4ade80;
   --color-on-primary: #052e16;
   --color-focus: #4ade80;
+  --color-error: #f87171;
 
   color-scheme: dark;
 }

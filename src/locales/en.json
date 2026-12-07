@@ -46,5 +46,23 @@
     "coal": "Coal",
     "imports": "Imports",
     "other": "Other"
+  },
+  "chargingWindow": {
+    "durationLabel": "How long do you want to charge your car?",
+    "hoursOption": "{{count}} h",
+    "submit": "Find the best window",
+    "searching": "Searching for the best window…",
+    "resultTitle": "Best charging window",
+    "start": "Start",
+    "end": "End",
+    "cleanShare": "Clean energy share",
+    "noWindow": "There is no window of this length in the available forecast. Choose a shorter charging time."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server. Check your connection and try again.",
+    "upstream": "The energy data service is temporarily unavailable. Please try again shortly.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "server": "A server error occurred. Please try again later."
   }
 }

@@ -1,0 +1,52 @@
+.result {
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: 0.75rem;
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.item {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.item dt {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.item dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.item dd::first-letter {
+  text-transform: uppercase;
+}
+
+.highlight {
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+@media (min-width: 48em) {
+  .result {
+    padding: 1.5rem;
+  }
+
+  .details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
