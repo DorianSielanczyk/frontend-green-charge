@@ -28,5 +28,23 @@
   "common": {
     "loading": "Loading…",
     "loadError": "Could not load data. Please try again later."
+  },
+  "energyMix": {
+    "cleanestDay": "Cleanest day",
+    "cleanShort": "clean energy",
+    "cleanShare": "Clean energy share: {{value}}%",
+    "clean": "clean",
+    "noData": "No energy mix data available."
+  },
+  "fuels": {
+    "biomass": "Biomass",
+    "nuclear": "Nuclear",
+    "hydro": "Hydro",
+    "wind": "Wind",
+    "solar": "Solar",
+    "gas": "Gas",
+    "coal": "Coal",
+    "imports": "Imports",
+    "other": "Other"
   }
 }

@@ -28,5 +28,23 @@
   "common": {
     "loading": "Ładowanie…",
     "loadError": "Nie udało się pobrać danych. Spróbuj ponownie później."
+  },
+  "energyMix": {
+    "cleanestDay": "Najczystszy dzień",
+    "cleanShort": "czystej energii",
+    "cleanShare": "Udział czystej energii: {{value}}%",
+    "clean": "czysta",
+    "noData": "Brak danych o miksie energii."
+  },
+  "fuels": {
+    "biomass": "Biomasa",
+    "nuclear": "Energia jądrowa",
+    "hydro": "Energia wodna",
+    "wind": "Energia wiatrowa",
+    "solar": "Energia słoneczna",
+    "gas": "Gaz",
+    "coal": "Węgiel",
+    "imports": "Import",
+    "other": "Inne"
   }
 }
