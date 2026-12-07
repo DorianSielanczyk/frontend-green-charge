@@ -1,9 +1,9 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { AppLayout } from "./layout/app-layout/app-layout";
-import { ChargingWindowPage } from "@/routes/charging-window/charging-window-page";
-import { EnergyMixPage } from "@/routes/energy-mix/energy-mix-page";
-import { NotFoundPage } from "@/routes/not-found/not-found-page";
-import { ReservationsPage } from "@/routes/reservations/reservations-page";
+import { ChargingWindowPage } from "@/app/routes/charging-window/charging-window-page";
+import { EnergyMixPage } from "@/app/routes/energy-mix/energy-mix-page";
+import { NotFoundPage } from "@/app/routes/not-found/not-found-page";
+import { ReservationsPage } from "@/app/routes/reservations/reservations-page";
 
 export const router = createBrowserRouter([
   {
