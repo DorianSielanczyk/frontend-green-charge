@@ -1,5 +1,8 @@
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { Pie, PieChart, ResponsiveContainer } from "recharts";
+import { useCountUp } from "@/shared/hooks/use-count-up";
+import { usePrefersReducedMotion } from "@/shared/hooks/use-prefers-reduced-motion";
 import type { DailySummary } from "../../types";
 import { toSortedFuelShares } from "../../utils/fuels";
 import styles from "./energy-mix-day-card.module.css";
@@ -7,14 +10,28 @@ import styles from "./energy-mix-day-card.module.css";
 type EnergyMixDayCardProps = {
   summary: DailySummary;
   isCleanest: boolean;
+  index: number;
 };
+
+const CARD_STAGGER_MS = 150;
+const CHART_DELAY_MS = 200;
+const CHART_DURATION_MS = 1000;
 
 export function EnergyMixDayCard({
   summary,
   isCleanest,
+  index,
 }: EnergyMixDayCardProps) {
   const { t, i18n } = useTranslation();
   const shares = toSortedFuelShares(summary.averageGenerationByFuel);
+  const reducedMotion = usePrefersReducedMotion();
+  const animationDelay = index * CARD_STAGGER_MS + CHART_DELAY_MS;
+
+  const animatedClean = useCountUp(summary.cleanEnergyPercentage, {
+    duration: CHART_DURATION_MS,
+    delay: animationDelay,
+    enabled: !reducedMotion,
+  });
 
   const formattedDate = new Intl.DateTimeFormat(i18n.language, {
     weekday: "long",
@@ -34,7 +51,11 @@ export function EnergyMixDayCard({
   }));
 
   return (
-    <article className={styles.card} data-cleanest={isCleanest}>
+    <article
+      className={styles.card}
+      data-cleanest={isCleanest}
+      style={{ "--index": index } as CSSProperties}
+    >
       <header className={styles.header}>
         <h2 className={styles.date}>{formattedDate}</h2>
         {isCleanest && (
@@ -53,13 +74,18 @@ export function EnergyMixDayCard({
               outerRadius="100%"
               stroke="var(--color-surface)"
               strokeWidth={2}
-              isAnimationActive={false}
+              startAngle={90}
+              endAngle={-270}
+              isAnimationActive={!reducedMotion}
+              animationBegin={animationDelay}
+              animationDuration={CHART_DURATION_MS}
+              animationEasing="ease-out"
             />
           </PieChart>
         </ResponsiveContainer>
         <div className={styles.center}>
           <span className={styles.centerValue}>
-            {percent.format(summary.cleanEnergyPercentage)}%
+            {percent.format(animatedClean)}%
           </span>
           <span className={styles.centerLabel}>
             {t("energyMix.cleanShort")}

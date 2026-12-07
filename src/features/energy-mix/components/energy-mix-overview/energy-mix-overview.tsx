@@ -24,11 +24,12 @@ export function EnergyMixOverview() {
 
   return (
     <ul className={styles.grid}>
-      {data.map((summary) => (
+      {data.map((summary, index) => (
         <li key={summary.date}>
           <EnergyMixDayCard
             summary={summary}
             isCleanest={summary.date === cleanestDate}
+            index={index}
           />
         </li>
       ))}
