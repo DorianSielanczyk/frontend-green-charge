@@ -1,0 +1,14 @@
+export type Reservation = {
+  id: number;
+  chargerId: number;
+  chargerName: string;
+  chargerLocation: string;
+  startsAt: string;
+  endsAt: string;
+};
+
+export type Charger = {
+  id: number;
+  name: string;
+  location: string;
+};

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { ReservationList } from "@/features/reservations";
 
 export function ReservationsPage() {
   const { t } = useTranslation();
@@ -6,7 +7,8 @@ export function ReservationsPage() {
   return (
     <>
       <title>{`${t("pages.reservations.title")} | GreenCharge`}</title>
-      <h1>{t("nav.reservations")}</h1>
+      <h1>{t("pages.reservations.title")}</h1>
+      <ReservationList />
     </>
   );
 }

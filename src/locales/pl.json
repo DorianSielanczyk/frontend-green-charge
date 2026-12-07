@@ -64,5 +64,14 @@
     "upstream": "Serwis z danymi o energii jest chwilowo niedostępny. Spróbuj za chwilę.",
     "rateLimited": "Za dużo zapytań. Odczekaj chwilę i spróbuj ponownie.",
     "server": "Wystąpił błąd serwera. Spróbuj ponownie później."
+  },
+  "reservations": {
+    "myReservations": "Moje rezerwacje",
+    "empty": "Nie masz jeszcze żadnych rezerwacji.",
+    "cancel": "Anuluj",
+    "cancelling": "Anulowanie…",
+    "cancelLabel": "Anuluj rezerwację: {{charger}}, {{time}}",
+    "limitInfo": "Możesz mieć maksymalnie {{max}} aktywne rezerwacje. Aktywne teraz: {{count}}.",
+    "limitReached": "Osiągnięto limit {{max}} aktywnych rezerwacji. Anuluj jedną, aby dodać nową."
   }
 }
