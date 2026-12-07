@@ -49,4 +49,51 @@
   .details {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bar {
+    height: 0.5rem;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 999rem;
+  }
+
+  .barFill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .result {
+      animation: result-enter 0.4s ease-out both;
+    }
+
+    .item {
+      animation: result-enter 0.4s ease-out both;
+      animation-delay: calc(100ms + var(--index, 0) * 120ms);
+    }
+  }
+
+  @keyframes result-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

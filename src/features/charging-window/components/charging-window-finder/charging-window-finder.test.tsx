@@ -72,7 +72,7 @@ describe("ChargingWindowFinder", () => {
     expect(
       screen.getByRole("heading", { name: "Najlepsze okno ładowania" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("72,4%")).toBeInTheDocument();
+    expect(screen.getAllByText("72,4%")).not.toHaveLength(0);
   });
 
   it("shows a dedicated message when no window was found", () => {

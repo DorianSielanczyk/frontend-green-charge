@@ -35,7 +35,7 @@ export function ChargingWindowFinder() {
           <p className={styles.error}>{t(getErrorKey(error))}</p>
         )}
         {!isFetching && !error && data && (
-          <ChargingWindowResult result={data} />
+          <ChargingWindowResult key={`${data.from}-${data.to}`} result={data} />
         )}
       </div>
     </div>
