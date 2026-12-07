@@ -1,7 +1,32 @@
 :root {
+  --color-bg: #ffffff;
+  --color-surface: #f3f6f4;
+  --color-text: #1a1f1c;
+  --color-text-muted: #4b5563;
+  --color-border: #7a8a81;
+  --color-primary: #15803d;
+  --color-on-primary: #ffffff;
+  --color-focus: #15803d;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-bg: #121614;
+  --color-surface: #1b211e;
+  --color-text: #e6ebe8;
+  --color-text-muted: #a3aea8;
+  --color-border: #748379;
+  --color-primary: #4ade80;
+  --color-on-primary: #052e16;
+  --color-focus: #4ade80;
+
+  color-scheme: dark;
+}
+
+:root {
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
-  color-scheme: light dark;
 }
 
 *,
@@ -13,4 +38,12 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* For users using Tab */
+:focus-visible {
+  outline: 0.1875rem solid var(--color-focus);
+  outline-offset: 0.125rem;
 }
