@@ -5,7 +5,7 @@ export function ChargingWindowPage() {
 
   return (
     <>
-      <title>{`${t("nav.chargingWindow")} | GreenCharge`}</title>
+      <title>{`${t("pages.chargingWindow.title")} | GreenCharge`}</title>
       <h1>{t("nav.chargingWindow")}</h1>
     </>
   );

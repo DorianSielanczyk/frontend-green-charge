@@ -13,7 +13,8 @@
     "label": "Main navigation",
     "energyMix": "Energy mix",
     "chargingWindow": "Charging window",
-    "reservations": "Reservations"
+    "reservations": "Reservations",
+    "menu": "Menu"
   },
   "pages": {
     "energyMix": { "title": "Energy mix analysis" },

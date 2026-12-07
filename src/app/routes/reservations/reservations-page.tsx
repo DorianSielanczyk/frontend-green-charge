@@ -5,7 +5,7 @@ export function ReservationsPage() {
 
   return (
     <>
-      <title>{`${t("nav.reservations")} | GreenCharge`}</title>
+      <title>{`${t("pages.reservations.title")} | GreenCharge`}</title>
       <h1>{t("nav.reservations")}</h1>
     </>
   );
