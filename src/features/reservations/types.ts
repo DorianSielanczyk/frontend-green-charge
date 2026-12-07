@@ -18,3 +18,9 @@ export type CreateReservationRequest = {
   startsAt: string;
   hours: number;
 };
+
+export type ReservedSlot = {
+  startsAt: string;
+  endsAt: string;
+  isMine: boolean;
+};

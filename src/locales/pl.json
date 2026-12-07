@@ -91,6 +91,18 @@
       "tooFarAhead": "Rezerwację można zrobić najwyżej na 3 dni do przodu, licząc dzisiaj.",
       "chargerNotFound": "Ta ładowarka już nie istnieje. Odśwież stronę i wybierz inną.",
       "invalid": "Nie można utworzyć rezerwacji dla tego terminu. Wybierz godzinę w przyszłości, pełną albo wpół do."
+    },
+    "schedule": {
+      "title": "Zajętość: {{charger}}",
+      "legendBusy": "Zajęte",
+      "legendMine": "Twoje rezerwacje",
+      "legendSelected": "Wybrany termin",
+      "busy": "Zajęte {{time}}",
+      "mine": "Twoja rezerwacja {{time}}",
+      "selected": "Wybrany termin {{time}}",
+      "conflictSegment": "Wybrany termin koliduje z zajętym czasem: {{time}}",
+      "free": "Wolne przez cały dzień",
+      "conflict": "Wybrany termin nachodzi na zajęty czas tej ładowarki. Wybierz inną godzinę albo inną ładowarkę."
     }
   }
 }

@@ -7,11 +7,14 @@ import { getApiErrorKey } from "@/shared/lib/get-api-error-key";
 import { useCreateReservation } from "../../api/create-reservation";
 import { useChargers } from "../../api/get-chargers";
 import { useReservations } from "../../api/get-reservations";
+import { useReservedSlots } from "../../api/get-reserved-slots";
 import { HOUR_OPTIONS, MAX_ACTIVE_RESERVATIONS } from "../../constants";
 import { getBookableDays, toStartDate } from "../../utils/booking-slots";
 import { countActiveReservations } from "../../utils/count-active-reservations";
 import { formatTimeRange } from "../../utils/format-time-range";
 import { getReservationErrorKey } from "../../utils/get-reservation-error-key";
+import { hasOverlap } from "../../utils/has-overlap";
+import { ChargerSchedule } from "../charger-schedule/charger-schedule";
 import { ReservationLimit } from "../reservation-limit/reservation-limit";
 import styles from "./reservation-form.module.css";
 
@@ -32,14 +35,17 @@ export function ReservationForm() {
 
   const days = getBookableDays(now);
 
-  // Selected values fall back to the first available option,
-  // so the form stays valid when a day or a time runs out.
   const selectedChargerId = chargerId ?? String(chargers.data?.[0]?.id ?? "");
   const selectedDay = days.find((day) => day.key === dayKey) ?? days[0];
   const selectedTime =
     selectedDay && time && selectedDay.times.includes(time)
       ? time
       : selectedDay?.times[0];
+
+  const selectedCharger = chargers.data?.find(
+    (charger) => String(charger.id) === selectedChargerId,
+  );
+  const reservedSlots = useReservedSlots(selectedCharger?.id);
 
   const activeCount = countActiveReservations(reservations.data ?? [], now);
   const isLimitReached = activeCount >= MAX_ACTIVE_RESERVATIONS;
@@ -51,6 +57,10 @@ export function ReservationForm() {
   const endsAt = startsAt
     ? new Date(startsAt.getTime() + Number(hours) * 60 * 60 * 1000)
     : undefined;
+  const hasConflict =
+    startsAt !== undefined &&
+    endsAt !== undefined &&
+    hasOverlap(startsAt, endsAt, reservedSlots.data ?? []);
   const summary =
     startsAt && endsAt
       ? formatTimeRange(
@@ -165,6 +175,33 @@ export function ReservationForm() {
             }))}
           />
 
+          {selectedCharger && (
+            <ChargerSchedule
+              chargerName={selectedCharger.name}
+              days={days}
+              slots={reservedSlots.data ?? []}
+              selection={
+                startsAt && endsAt
+                  ? { start: startsAt, end: endsAt }
+                  : undefined
+              }
+              hasConflict={hasConflict}
+              now={now}
+            />
+          )}
+
+          {reservedSlots.isError && (
+            <p role="alert" className={styles.error}>
+              {t(getApiErrorKey(reservedSlots.error))}
+            </p>
+          )}
+
+          {hasConflict && (
+            <p role="status" className={styles.error}>
+              {t("reservations.schedule.conflict")}
+            </p>
+          )}
+
           {summary && (
             <p className={styles.summary}>
               {t("reservations.form.summary")}{" "}
@@ -199,7 +236,9 @@ export function ReservationForm() {
             type="submit"
             variant="primary"
             size="large"
-            disabled={create.isPending || isLimitReached || !startsAt}
+            disabled={
+              create.isPending || isLimitReached || hasConflict || !startsAt
+            }
           >
             {create.isPending
               ? t("reservations.form.submitting")

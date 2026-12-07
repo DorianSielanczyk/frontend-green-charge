@@ -91,6 +91,18 @@
       "tooFarAhead": "You can book at most 3 days ahead, counting today.",
       "chargerNotFound": "This charger no longer exists. Refresh the page and choose another one.",
       "invalid": "This time cannot be booked. Choose a future time on the hour or half hour."
+    },
+    "schedule": {
+      "title": "Availability: {{charger}}",
+      "legendBusy": "Taken",
+      "legendMine": "Your reservations",
+      "legendSelected": "Selected time",
+      "busy": "Taken {{time}}",
+      "mine": "Your reservation {{time}}",
+      "selected": "Selected time {{time}}",
+      "conflictSegment": "Selected time conflicts with a taken slot: {{time}}",
+      "free": "Free all day",
+      "conflict": "The selected time overlaps a taken slot on this charger. Choose another time or another charger."
     }
   }
 }

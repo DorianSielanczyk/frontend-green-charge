@@ -3,6 +3,7 @@ import { apiPost } from "@/shared/lib/api-client";
 import { userIdHeader } from "@/shared/lib/user-id";
 import type { CreateReservationRequest, Reservation } from "../types";
 import { reservationsQueryKey } from "./get-reservations";
+import { reservedSlotsBaseKey } from "./get-reserved-slots";
 
 export function createReservation(
   request: CreateReservationRequest,
@@ -17,5 +18,7 @@ export function useCreateReservation() {
     mutationFn: createReservation,
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: reservationsQueryKey }),
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: reservedSlotsBaseKey }),
   });
 }

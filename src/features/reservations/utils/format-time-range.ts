@@ -15,3 +15,15 @@ export function formatTimeRange(
 
   return formatter.formatRange(new Date(startsAt), new Date(endsAt));
 }
+
+export function formatClockRange(
+  start: Date,
+  end: Date,
+  locale: string,
+): string {
+  const formatter = new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return formatter.formatRange(start, end);
+}
