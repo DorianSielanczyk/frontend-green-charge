@@ -1,0 +1,20 @@
+import { createBrowserRouter, Navigate } from "react-router";
+import { AppLayout } from "./layout/app-layout/app-layout";
+import { ChargingWindowPage } from "@/routes/charging-window/charging-window-page";
+import { EnergyMixPage } from "@/routes/energy-mix/energy-mix-page";
+import { NotFoundPage } from "@/routes/not-found/not-found-page";
+import { ReservationsPage } from "@/routes/reservations/reservations-page";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <Navigate to="/energy-mix" replace /> },
+      { path: "energy-mix", element: <EnergyMixPage /> },
+      { path: "charging-window", element: <ChargingWindowPage /> },
+      { path: "reservations", element: <ReservationsPage /> },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+]);

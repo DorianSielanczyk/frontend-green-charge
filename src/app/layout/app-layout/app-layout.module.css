@@ -1,3 +1,17 @@
 .main {
-  padding: 1.5rem;
+  padding: 1rem;
+}
+
+@media (min-width: 48em) {
+  .main {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 75em) {
+  .main {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding: 2rem;
+  }
 }

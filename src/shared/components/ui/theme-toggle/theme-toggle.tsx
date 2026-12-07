@@ -7,6 +7,7 @@ import {
   type Theme,
 } from "../../../lib/theme";
 import { Button } from "../button/button";
+import styles from "./theme-toggle.module.css";
 
 export function ThemeToggle() {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ export function ThemeToggle() {
   return (
     <Button aria-pressed={theme === "dark"} onClick={handleClick}>
       <span aria-hidden="true">{theme === "dark" ? "🌙" : "☀️"}</span>
-      {t("theme.dark")}
+      <span className={styles.label}>{t("theme.dark")}</span>
     </Button>
   );
 }

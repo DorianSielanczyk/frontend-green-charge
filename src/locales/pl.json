@@ -2,5 +2,26 @@
   "app": {
     "title": "GreenCharge",
     "tagline": "Ładuj auto, gdy energia jest najczystsza"
+  },
+  "theme": {
+    "dark": "Tryb ciemny"
+  },
+  "language": {
+    "switch": "EN, zmień język na angielski"
+  },
+  "nav": {
+    "label": "Główna nawigacja",
+    "energyMix": "Miks energii",
+    "chargingWindow": "Okno ładowania",
+    "reservations": "Rezerwacje"
+  },
+  "pages": {
+    "energyMix": { "title": "Analiza miksu energetycznego" },
+    "chargingWindow": { "title": "Najlepsze okno ładowania" },
+    "reservations": { "title": "Rezerwacje ładowarek" }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "backHome": "Wróć do strony głównej"
   }
 }

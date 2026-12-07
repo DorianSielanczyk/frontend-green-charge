@@ -2,5 +2,26 @@
   "app": {
     "title": "GreenCharge",
     "tagline": "Charge your car when energy is cleanest"
+  },
+  "theme": {
+    "dark": "Dark mode"
+  },
+  "language": {
+    "switch": "PL, switch language to Polish"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "energyMix": "Energy mix",
+    "chargingWindow": "Charging window",
+    "reservations": "Reservations"
+  },
+  "pages": {
+    "energyMix": { "title": "Energy mix analysis" },
+    "chargingWindow": { "title": "Best charging window" },
+    "reservations": { "title": "Charger reservations" }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to home page"
   }
 }

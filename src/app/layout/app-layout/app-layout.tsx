@@ -1,16 +1,14 @@
-import type { ReactNode } from 'react'
-import { AppHeader } from '../app-header/app-header'
-import styles from './app-layout.module.css'
+import { Outlet } from "react-router";
+import { AppHeader } from "../app-header/app-header";
+import styles from "./app-layout.module.css";
 
-type AppLayoutProps = {
-  children: ReactNode
-}
-
-export function AppLayout({ children }: AppLayoutProps) {
+export function AppLayout() {
   return (
     <>
       <AppHeader />
-      <main className={styles.main}>{children}</main>
+      <main className={styles.main}>
+        <Outlet />
+      </main>
     </>
-  )
+  );
 }

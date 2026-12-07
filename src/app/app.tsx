@@ -1,12 +1,6 @@
-import { useTranslation } from "react-i18next";
-import { AppLayout } from "./layout/app-layout/app-layout";
+import { RouterProvider } from "react-router";
+import { router } from "./router";
 
 export function App() {
-  const { t } = useTranslation();
-
-  return (
-    <AppLayout>
-      <h1>{t("app.tagline")}</h1>
-    </AppLayout>
-  );
+  return <RouterProvider router={router} />;
 }
