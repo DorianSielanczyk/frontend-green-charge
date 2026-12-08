@@ -40,6 +40,10 @@ export function getBookableDays(now: Date): BookableDay[] {
   return days;
 }
 
+export function toSlot(date: Date): { dayKey: string; time: string } {
+  return { dayKey: toDayKey(date), time: formatTime(date) };
+}
+
 export function toStartDate(day: Date, time: string): Date {
   const [hours, minutes] = time.split(":").map(Number);
   return new Date(

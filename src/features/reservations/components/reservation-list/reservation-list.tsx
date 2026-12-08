@@ -1,5 +1,6 @@
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/shared/components/ui/button/button";
 import { getApiErrorKey } from "@/shared/lib/get-api-error-key";
 import { useCancelReservation } from "../../api/cancel-reservation";
 import { useReservations } from "../../api/get-reservations";
@@ -8,17 +9,46 @@ import { ReservationItem } from "../reservation-item/reservation-item";
 import { ReservationLimit } from "../reservation-limit/reservation-limit";
 import styles from "./reservation-list.module.css";
 
-export function ReservationList() {
+type ReservationListProps = {
+  onNewReservation?: () => void;
+  focusOnMount?: boolean;
+};
+
+export function ReservationList({
+  onNewReservation,
+  focusOnMount = false,
+}: ReservationListProps) {
   const { t } = useTranslation();
   const headingId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const { data, isPending, isError, error } = useReservations();
   const cancel = useCancelReservation();
 
+  useEffect(() => {
+    if (focusOnMount) {
+      headingRef.current?.focus();
+    }
+  }, [focusOnMount]);
+
   return (
     <section className={styles.section} aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.title}>
-        {t("reservations.myReservations")}
-      </h2>
+      <div className={styles.header}>
+        <h2
+          id={headingId}
+          ref={headingRef}
+          tabIndex={-1}
+          className={styles.title}
+        >
+          {t("reservations.myReservations")}
+        </h2>
+
+        {onNewReservation && (
+          <Button variant="primary" onClick={onNewReservation}>
+            <span aria-hidden="true">+</span>
+            {t("reservations.newReservation")}
+          </Button>
+        )}
+      </div>
 
       {data && <ReservationLimit activeCount={countActiveReservations(data)} />}
 

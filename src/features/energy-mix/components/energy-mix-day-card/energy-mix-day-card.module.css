@@ -133,6 +133,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.incomplete {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
 @media (min-width: 48em) {
   .card {
     padding: 1.25rem;

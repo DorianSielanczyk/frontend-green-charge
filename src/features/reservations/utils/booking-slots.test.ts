@@ -3,6 +3,7 @@ import {
   getBookableDays,
   getBookingWindowEnd,
   toStartDate,
+  toSlot,
 } from "./booking-slots";
 
 describe("getBookingWindowEnd", () => {
@@ -50,5 +51,14 @@ describe("toStartDate", () => {
     const result = toStartDate(new Date(2026, 11, 8), "14:30");
 
     expect(result).toEqual(new Date(2026, 11, 8, 14, 30));
+  });
+});
+
+describe("toSlot", () => {
+  it("returns the local day key and time of a moment", () => {
+    expect(toSlot(new Date(2026, 11, 8, 13, 30))).toEqual({
+      dayKey: "2026-12-08",
+      time: "13:30",
+    });
   });
 });

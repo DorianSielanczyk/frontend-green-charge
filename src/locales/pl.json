@@ -34,7 +34,11 @@
     "cleanShort": "czystej energii",
     "cleanShare": "Udział czystej energii: {{value}}%",
     "clean": "czysta",
-    "noData": "Brak danych o miksie energii."
+    "noData": "Brak danych o miksie energii.",
+    "incomplete_one": "Niepełne dane: {{count}} z 48 przedziałów",
+    "incomplete_few": "Niepełne dane: {{count}} z 48 przedziałów",
+    "incomplete_many": "Niepełne dane: {{count}} z 48 przedziałów",
+    "incomplete_other": "Niepełne dane: {{count}} z 48 przedziałów"
   },
   "fuels": {
     "biomass": "Biomasa",
@@ -65,6 +69,11 @@
     "rateLimited": "Za dużo zapytań. Odczekaj chwilę i spróbuj ponownie.",
     "server": "Wystąpił błąd serwera. Spróbuj ponownie później."
   },
+  "routeError": {
+    "title": "Coś poszło nie tak",
+    "description": "Ta część aplikacji nie mogła się wyświetlić. Odśwież stronę albo wróć na stronę główną.",
+    "reload": "Odśwież stronę"
+  },
   "reservations": {
     "myReservations": "Moje rezerwacje",
     "empty": "Nie masz jeszcze żadnych rezerwacji.",
@@ -73,6 +82,8 @@
     "cancelLabel": "Anuluj rezerwację: {{charger}}, {{time}}",
     "limitInfo": "Możesz mieć maksymalnie {{max}} aktywne rezerwacje. Aktywne teraz: {{count}}.",
     "limitReached": "Osiągnięto limit {{max}} aktywnych rezerwacji. Anuluj jedną, aby dodać nową.",
+    "showMine": "Moje rezerwacje ({{count}})",
+    "newReservation": "Nowa rezerwacja",
     "form": {
       "title": "Nowa rezerwacja",
       "charger": "Ładowarka",

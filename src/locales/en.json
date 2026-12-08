@@ -34,7 +34,9 @@
     "cleanShort": "clean energy",
     "cleanShare": "Clean energy share: {{value}}%",
     "clean": "clean",
-    "noData": "No energy mix data available."
+    "noData": "No energy mix data available.",
+    "incomplete_one": "Incomplete data: {{count}} of 48 intervals",
+    "incomplete_other": "Incomplete data: {{count}} of 48 intervals"
   },
   "fuels": {
     "biomass": "Biomass",
@@ -65,6 +67,11 @@
     "rateLimited": "Too many requests. Please wait a moment and try again.",
     "server": "A server error occurred. Please try again later."
   },
+  "routeError": {
+    "title": "Something went wrong",
+    "description": "This part of the app could not be displayed. Reload the page or go back to the home page.",
+    "reload": "Reload page"
+  },
   "reservations": {
     "myReservations": "My reservations",
     "empty": "You have no reservations yet.",
@@ -73,6 +80,8 @@
     "cancelLabel": "Cancel reservation: {{charger}}, {{time}}",
     "limitInfo": "You can have up to {{max}} active reservations. Active now: {{count}}.",
     "limitReached": "You have reached the limit of {{max}} active reservations. Cancel one to add a new one.",
+    "showMine": "My reservations ({{count}})",
+    "newReservation": "New reservation",
     "form": {
       "title": "New reservation",
       "charger": "Charger",

@@ -104,11 +104,14 @@ describe("ReservationForm", () => {
     fireEvent.click(screen.getByRole("radio", { name: "3 h" }));
     fireEvent.click(screen.getByRole("button", { name: "Zarezerwuj" }));
 
-    expect(mutate).toHaveBeenCalledWith({
-      chargerId: 2,
-      startsAt: new Date(2026, 11, 7, 14, 0).toISOString(),
-      hours: 3,
-    });
+    expect(mutate).toHaveBeenCalledWith(
+      {
+        chargerId: 2,
+        startsAt: new Date(2026, 11, 7, 14, 0).toISOString(),
+        hours: 3,
+      },
+      expect.anything(),
+    );
   });
 
   it("disables booking when the limit of active reservations is reached", () => {
@@ -163,5 +166,21 @@ describe("ReservationForm", () => {
     render(<ReservationForm />);
 
     expect(screen.getByRole("button", { name: "Zarezerwuj" })).toBeEnabled();
+  });
+
+  it("moves the selected start time to the end of the new reservation", () => {
+    mutate.mockImplementation((request, options) => {
+      options.onSuccess({
+        ...futureReservation(9),
+        startsAt: request.startsAt,
+        endsAt: new Date(2026, 11, 7, 13, 30).toISOString(),
+      });
+    });
+
+    render(<ReservationForm />);
+    fireEvent.click(screen.getByRole("radio", { name: "3 h" }));
+    fireEvent.click(screen.getByRole("button", { name: "Zarezerwuj" }));
+
+    expect(screen.getByLabelText("Godzina rozpoczęcia")).toHaveValue("13:30");
   });
 });

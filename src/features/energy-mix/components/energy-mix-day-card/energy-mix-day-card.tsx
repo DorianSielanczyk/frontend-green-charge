@@ -16,6 +16,7 @@ type EnergyMixDayCardProps = {
 const CARD_STAGGER_MS = 150;
 const CHART_DELAY_MS = 200;
 const CHART_DURATION_MS = 1000;
+const MIN_FULL_DAY_INTERVALS = 46;
 
 export function EnergyMixDayCard({
   summary,
@@ -26,6 +27,7 @@ export function EnergyMixDayCard({
   const shares = toSortedFuelShares(summary.averageGenerationByFuel);
   const reducedMotion = usePrefersReducedMotion();
   const animationDelay = index * CARD_STAGGER_MS + CHART_DELAY_MS;
+  const isIncomplete = summary.intervalCount < MIN_FULL_DAY_INTERVALS;
 
   const animatedClean = useCountUp(summary.cleanEnergyPercentage, {
     duration: CHART_DURATION_MS,
@@ -62,6 +64,12 @@ export function EnergyMixDayCard({
           <p className={styles.badge}>{t("energyMix.cleanestDay")}</p>
         )}
       </header>
+
+      {isIncomplete && (
+        <p className={styles.incomplete}>
+          {t("energyMix.incomplete", { count: summary.intervalCount })}
+        </p>
+      )}
 
       <div className={styles.chart} aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">

@@ -1,12 +1,23 @@
 .section {
   display: grid;
   gap: 1rem;
-  max-width: 48rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .title {
   margin: 0;
   font-size: 1.25rem;
+}
+
+.title:focus {
+  outline: none;
 }
 
 .list {
