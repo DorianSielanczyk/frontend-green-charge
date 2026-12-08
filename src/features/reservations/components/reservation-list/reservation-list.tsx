@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/ui/button/button";
+import { useNow } from "@/shared/hooks/use-now";
 import { getApiErrorKey } from "@/shared/lib/get-api-error-key";
 import { useCancelReservation } from "../../api/cancel-reservation";
 import { useReservations } from "../../api/get-reservations";
 import { isActiveReservation } from "../../utils/count-active-reservations";
 import { ReservationItem } from "../reservation-item/reservation-item";
 import { ReservationLimit } from "../reservation-limit/reservation-limit";
-import { useNow } from "@/shared/hooks/use-now";
 import styles from "./reservation-list.module.css";
 
 type ReservationListProps = {
@@ -57,6 +57,12 @@ export function ReservationList({
 
       {activeReservations && (
         <ReservationLimit activeCount={activeReservations.length} />
+      )}
+
+      {cancel.isError && (
+        <p role="alert" className={styles.error}>
+          {t(getApiErrorKey(cancel.error))}
+        </p>
       )}
 
       {isPending && <p role="status">{t("common.loading")}</p>}
