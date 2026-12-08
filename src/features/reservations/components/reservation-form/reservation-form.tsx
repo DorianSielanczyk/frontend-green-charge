@@ -9,7 +9,11 @@ import { useChargers } from "../../api/get-chargers";
 import { useReservations } from "../../api/get-reservations";
 import { useReservedSlots } from "../../api/get-reserved-slots";
 import { HOUR_OPTIONS, MAX_ACTIVE_RESERVATIONS } from "../../constants";
-import { getBookableDays, toSlot, toStartDate } from "../../utils/booking-slots";
+import {
+  getBookableDays,
+  toSlot,
+  toStartDate,
+} from "../../utils/booking-slots";
 import { countActiveReservations } from "../../utils/count-active-reservations";
 import { formatTimeRange } from "../../utils/format-time-range";
 import { getReservationErrorKey } from "../../utils/get-reservation-error-key";

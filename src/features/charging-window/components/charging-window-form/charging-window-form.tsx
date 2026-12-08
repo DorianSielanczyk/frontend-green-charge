@@ -55,7 +55,7 @@ export function ChargingWindowForm({
         </div>
       </fieldset>
 
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" variant="primary" disabled={isSubmitting}>
         {t("chargingWindow.submit")}
       </Button>
     </form>

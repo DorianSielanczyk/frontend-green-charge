@@ -13,7 +13,17 @@ export function getInitialTheme(): Theme {
 }
 
 export function applyTheme(theme: Theme): void {
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+
+  const background = getComputedStyle(root)
+    .getPropertyValue("--color-bg")
+    .trim();
+  if (background) {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", background);
+  }
 }
 
 export function saveTheme(theme: Theme): void {
