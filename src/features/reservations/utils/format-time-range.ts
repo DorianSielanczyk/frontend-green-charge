@@ -11,6 +11,7 @@ export function formatTimeRange(
     hour: "2-digit",
     minute: "2-digit",
     timeZone,
+    timeZoneName: "short",
   });
 
   return formatter.formatRange(new Date(startsAt), new Date(endsAt));

@@ -19,14 +19,22 @@ function getErrorKey(error: Error): string {
 export function ChargingWindowFinder() {
   const { t } = useTranslation();
   const [hours, setHours] = useState<number | null>(null);
-  const { data, error, isFetching } = useBestChargingWindow(hours);
+  const { data, error, isFetching, refetch } = useBestChargingWindow(hours);
+
+  function handleSubmit(nextHours: number) {
+    if (nextHours === hours) {
+      void refetch();
+      return;
+    }
+    setHours(nextHours);
+  }
 
   return (
     <div className={styles.finder}>
       <ChargingWindowForm
         defaultHours={DEFAULT_HOURS}
         isSubmitting={isFetching}
-        onSubmit={setHours}
+        onSubmit={handleSubmit}
       />
 
       <div className={styles.status} aria-live="polite">

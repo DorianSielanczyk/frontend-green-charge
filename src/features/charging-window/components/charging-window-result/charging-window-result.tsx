@@ -29,6 +29,7 @@ export function ChargingWindowResult({ result }: ChargingWindowResultProps) {
     month: "long",
     hour: "2-digit",
     minute: "2-digit",
+    timeZoneName: "short",
   });
   const percent = new Intl.NumberFormat(i18n.language, {
     maximumFractionDigits: 1,
