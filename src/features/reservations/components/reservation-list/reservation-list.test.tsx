@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/shared/lib/api-client";
 import { useCancelReservation } from "../../api/cancel-reservation";
 import { useReservations } from "../../api/get-reservations";
@@ -69,9 +69,17 @@ const reservations: Reservation[] = [
 
 describe("ReservationList", () => {
   beforeEach(() => {
+    vi.useFakeTimers({
+      now: new Date("2026-12-08T10:00:00Z"),
+      toFake: ["Date"],
+    });
     mockedUseReservations.mockReset();
     mutate.mockReset();
     mockCancel();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("shows a loading message", () => {
@@ -132,5 +140,27 @@ describe("ReservationList", () => {
     render(<ReservationList />);
 
     expect(screen.getByRole("alert")).toHaveTextContent("Za dużo zapytań");
+  });
+
+  it("hides reservations that have already ended", () => {
+    mockReservations({
+      data: [
+        {
+          id: 3,
+          chargerId: 12,
+          chargerName: "Ładowarka C",
+          chargerLocation: "Parking P3",
+          startsAt: "2026-12-07T08:00:00+00:00",
+          endsAt: "2026-12-07T09:00:00+00:00",
+        },
+        ...reservations,
+      ],
+    });
+
+    render(<ReservationList />);
+
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(screen.queryByText("Ładowarka C")).not.toBeInTheDocument();
+    expect(screen.getByText(/Aktywne teraz: 2/)).toBeInTheDocument();
   });
 });
