@@ -4,9 +4,10 @@ import { Button } from "@/shared/components/ui/button/button";
 import { getApiErrorKey } from "@/shared/lib/get-api-error-key";
 import { useCancelReservation } from "../../api/cancel-reservation";
 import { useReservations } from "../../api/get-reservations";
-import { countActiveReservations } from "../../utils/count-active-reservations";
+import { isActiveReservation } from "../../utils/count-active-reservations";
 import { ReservationItem } from "../reservation-item/reservation-item";
 import { ReservationLimit } from "../reservation-limit/reservation-limit";
+import { useNow } from "@/shared/hooks/use-now";
 import styles from "./reservation-list.module.css";
 
 type ReservationListProps = {
@@ -23,6 +24,10 @@ export function ReservationList({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const { data, isPending, isError, error } = useReservations();
   const cancel = useCancelReservation();
+  const now = useNow();
+  const activeReservations = data?.filter((reservation) =>
+    isActiveReservation(reservation, now),
+  );
 
   useEffect(() => {
     if (focusOnMount) {
@@ -50,12 +55,8 @@ export function ReservationList({
         )}
       </div>
 
-      {data && <ReservationLimit activeCount={countActiveReservations(data)} />}
-
-      {cancel.isError && (
-        <p role="alert" className={styles.error}>
-          {t(getApiErrorKey(cancel.error))}
-        </p>
+      {activeReservations && (
+        <ReservationLimit activeCount={activeReservations.length} />
       )}
 
       {isPending && <p role="status">{t("common.loading")}</p>}
@@ -64,13 +65,13 @@ export function ReservationList({
           {t(getApiErrorKey(error))}
         </p>
       )}
-      {data?.length === 0 && (
+      {activeReservations?.length === 0 && (
         <p className={styles.empty}>{t("reservations.empty")}</p>
       )}
 
-      {data && data.length > 0 && (
+      {activeReservations && activeReservations.length > 0 && (
         <ul className={styles.list}>
-          {data.map((reservation, index) => (
+          {activeReservations.map((reservation, index) => (
             <li key={reservation.id}>
               <ReservationItem
                 reservation={reservation}
